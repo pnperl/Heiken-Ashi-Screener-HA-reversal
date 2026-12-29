@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 import yfinance as yf
 import pandas as pd
 import numpy as np
@@ -8,7 +11,6 @@ from datetime import datetime, timedelta
 
 from zoneinfo import ZoneInfo
 from IPython.display import clear_output
-from google.colab import userdata
 
 # --- 1. SETTINGS & ASSETS ---
 # Expanded list with popular symbols from different markets
@@ -24,8 +26,8 @@ ATR_SL_MULTIPLIER = 1.5
 TP_THRESHOLD = 0.05  # 5% Fixed Take Profit
 IST = ZoneInfo("Asia/Kolkata")
 
-TOKEN = userdata.get("TELEGRAM_TOKEN")
-CHAT_ID = userdata.get("CHAT_ID")
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 logging.basicConfig(level=logging.WARNING)
 

@@ -29,7 +29,7 @@ nano .env
 ```
 Type this:
 ```
-TELEGRAM_TOKEN=your_token_here
+TELEGRAM_BOT_TOKEN=your_token_here
 TELEGRAM_CHAT_ID=your_chat_id_here
 ```
 Press **Ctrl+X → Y → Enter** to save.
