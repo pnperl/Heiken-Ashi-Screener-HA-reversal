@@ -49,14 +49,14 @@ logger = logging.getLogger(__name__)
 # Load secrets: Try Google Colab first, fallback to .env
 try:
     from google.colab import userdata
-    TOKEN = userdata.get("TELEGRAM_TOKEN")
-    CHAT_ID = userdata.get("CHAT_ID")
+    TOKEN = userdata.get("TELEGRAM_BOT_TOKEN")
+    CHAT_ID = userdata.get("TELEGRAM_CHAT_ID")
     logger.info("✓ Loaded secrets from Google Colab")
 except ImportError:
     from dotenv import load_dotenv
     load_dotenv()
-    TOKEN = os.getenv("TELEGRAM_TOKEN")
-    CHAT_ID = os.getenv("CHAT_ID")
+    TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+    CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
     logger.info("✓ Loaded secrets from .env file")
 
 # ============================================================================

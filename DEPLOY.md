@@ -59,7 +59,7 @@ git push -u origin main
    - **Start Command**: `python bot.py`
 4. Under **Environment** tab → add:
    ```
-   TELEGRAM_TOKEN    = your_token
+   TELEGRAM_BOT_TOKEN    = your_token
    TELEGRAM_CHAT_ID  = your_chat_id
    ```
 5. Click **Deploy**
@@ -90,7 +90,7 @@ CMD ["python", "bot.py"]
 ### Step 3 — Deploy
 ```bash
 fly launch          # follow prompts, choose free shared-cpu-1x
-fly secrets set TELEGRAM_TOKEN=your_token TELEGRAM_CHAT_ID=your_chat_id
+fly secrets set TELEGRAM_BOT_TOKEN=your-rotated-token TELEGRAM_CHAT_ID=your-chat-id
 fly deploy
 ```
 
@@ -112,12 +112,13 @@ fly status          # check if running
    ```
 4. Go to **Tasks** tab → **Always-on task** (free accounts get 1)
 5. Command: `python /home/YOUR_USER/bot.py`
-6. For secrets — PythonAnywhere has no native env var UI on free tier:
+6. Configure secrets outside Git. For PythonAnywhere, create a local `.env`
+   file on the server (do not upload or commit it to the repository):
    ```bash
-   # At the top of bot.py, add this alternative for PythonAnywhere:
-   # TOKEN   = "paste_directly_here"   ← only if private repo
-   # Better: use a secrets.py file and add it to .gitignore
+   TELEGRAM_BOT_TOKEN=your-rotated-token
+   TELEGRAM_CHAT_ID=your-chat-id
    ```
+   `bot.py` loads these values from the process environment or `.env`.
 
 ---
 
